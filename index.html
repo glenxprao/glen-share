@@ -1,121 +1,301 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Glen · Public Shares</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#f4f5f6" />
+  <title>Glen Share · 精选分享</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230e1012'/%3E%3Cstop offset='100%25' stop-color='%2315181c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23bg)'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='16.5' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='1.5'/%3E%3Cpath d='M42 22A16 16 0 1 0 46 36H32' fill='none' stroke='%232dd4bf' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #f8f9fb;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #2563eb;
-      --badge-bg: #ecfdf5;
-      --badge-text: #047857;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Charter", "Noto Serif SC", serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b0f17;
-        --card: #111827;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --border: #1f2937;
-        --accent: #60a5fa;
-        --badge-bg: #064e3b;
-        --badge-text: #6ee7b7;
-      }
+
+    [data-theme="light"] {
+      --bg-body: #f4f5f6;
+      --surface: #ffffff;
+      --surface-hover: #fafbfc;
+      --border: rgba(17, 19, 21, 0.09);
+      --border-hover: rgba(15, 118, 110, 0.45);
+      --text-primary: #111315;
+      --text-secondary: #374151;
+      --text-muted: #5b6472;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.10);
+      --shadow-card: 0 10px 28px -12px rgba(17, 19, 21, 0.10);
+      --shadow-card-hover: 0 18px 36px -14px rgba(15, 118, 110, 0.18);
     }
+
+    [data-theme="dark"] {
+      --bg-body: #0e1012;
+      --surface: #15181c;
+      --surface-hover: #1b2026;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(45, 212, 191, 0.45);
+      --text-primary: #f3f4f6;
+      --text-secondary: #c2c9d4;
+      --text-muted: #8a94a6;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.13);
+      --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+      --shadow-card-hover: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font-sans);
+      background: var(--bg-body);
+      color: var(--text-primary);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
     }
-    .card {
-      width: 100%;
-      max-width: 560px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 32px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
     }
-    .badge {
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
       padding: 4px 12px;
       border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 560px;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .section-label {
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 20px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 24px;
-    }
-    .meta {
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      padding-top: 20px;
+      gap: 18px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .date {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 13px;
+      color: var(--text-muted);
     }
-    .meta-item span {
-      display: block;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .meta-item strong {
+
+    .cta {
+      color: var(--accent);
       font-weight: 600;
-      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    @media (max-width: 480px) {
-      .card { padding: 28px 22px; }
-      h1 { font-size: 24px; }
-      .meta { grid-template-columns: 1fr; }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 28px 16px 48px; }
+      h1 { font-size: 26px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge"><span class="dot"></span> 站点已就绪</div>
-    <h1>Glen · 公开分享页</h1>
-    <p>这是绑定在 <code>glen.bbroot.com</code> 上的独立公开站点，用于对外分享专题网页、报告与演示内容，与个人私密门户完全隔离。</p>
-    <div class="meta">
-      <div class="meta-item">
-        <span>域名</span>
-        <strong>glen.bbroot.com</strong>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Glen Share · Public Reading</div>
+        <h1>英文长文精读分享</h1>
+        <p class="subtitle">收录精选英文原版长文，支持逐段中英双语对照、重点词汇点按释义与长难句句法拆解。</p>
       </div>
-      <div class="meta-item">
-        <span>托管方式</span>
-        <strong>GitHub Pages · 24h 在线</strong>
-      </div>
-    </div>
-  </main>
+      <button class="theme-btn" id="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+    </header>
+
+    <div class="section-label">精选文章 · 2 篇</div>
+
+    <main class="grid">
+      <a class="card" href="./essays.html?article=dan-koe-fix-life-1-day">
+        <div class="card-top">
+          <span class="tag">Dan Koe</span>
+          <span class="date">2026-01-12</span>
+        </div>
+        <h2>How to Fix Your Entire Life in 1 Day</h2>
+        <p>为什么绝大多数新年决心都会失败？从身份认同、心智层级到一日重启框架，系统拆解如何把人生重塑成一场高专注度的游戏。</p>
+        <div class="card-foot">
+          <span>8 章节 · 75 词精讲</span>
+          <span class="cta">开始精读 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./essays.html?article=dan-koe-disgustingly-self-disciplined">
+        <div class="card-top">
+          <span class="tag">Dan Koe</span>
+          <span class="date">2026-09-19</span>
+        </div>
+        <h2>How to Become Disgustingly Self-Disciplined</h2>
+        <p>靠鸡血和意志力注定半途而废。探讨如何重塑环境阻力、信息输入与身份习惯，让高度自律变成阻力最小的自然状态。</p>
+        <div class="card-foot">
+          <span>5 章节 · 44 词精讲</span>
+          <span class="cta">开始精读 →</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      <span>glen.bbroot.com · 公开阅读站</span>
+      <span>支持桌面端与移动端阅读 · 点击高亮词可查释义</span>
+    </footer>
+  </div>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const metaTheme = document.getElementById('meta-theme-color');
+    const themeIcon = document.getElementById('theme-icon');
+    function applyTheme(t) {
+      htmlEl.setAttribute('data-theme', t);
+      localStorage.setItem('glen_portal_theme', t);
+      if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f4f5f6' : '#0e1012');
+      themeIcon.innerHTML = t === 'light'
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
+        : '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+    }
+    applyTheme(localStorage.getItem('glen_portal_theme') || 'light');
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  </script>
 </body>
 </html>
